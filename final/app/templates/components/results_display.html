@@ -1,0 +1,53 @@
+<div class="results-display">
+    <!-- Summary Statistics -->
+    <div class="summary-section mb-6">
+        <h3 class="text-xl font-semibold mb-4">Performance Summary</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="summaryStats">
+            <!-- Dynamic summary stats will be inserted here -->
+        </div>
+    </div>
+    
+    <!-- Algorithm Comparison Chart -->
+    <div class="chart-section mb-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Algorithm Performance Comparison</h3>
+                <div class="chart-controls">
+                    <select id="metricSelector" class="form-select">
+                        <option value="avg_waiting_time">Average Waiting Time</option>
+                        <option value="avg_turnaround_time">Average Turnaround Time</option>
+                        <option value="avg_response_time">Average Response Time</option>
+                        <option value="throughput">Throughput</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="comparisonChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Individual Algorithm Results -->
+    <div class="algorithms-section">
+        <h3 class="text-xl font-semibold mb-4">Detailed Results</h3>
+        <div id="algorithmResults" class="space-y-6">
+            <!-- Individual algorithm result cards will be inserted here -->
+        </div>
+    </div>
+    
+    <!-- Recommendations Panel -->
+    <div class="recommendations-section mt-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="icon-lightbulb"></i> Recommendations
+                </h3>
+            </div>
+            <div class="card-body">
+                <div id="recommendationsList" class="space-y-3">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

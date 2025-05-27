@@ -1,0 +1,57 @@
+<div class="process-form-container">
+    <form id="processForm" class="space-y-4">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="processName" class="form-label">Process Name</label>
+                <input type="text" id="processName" name="name" class="form-input" 
+                       placeholder="e.g., P1, Chrome, Calculator" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="arrivalTime" class="form-label">Arrival Time</label>
+                <input type="number" id="arrivalTime" name="arrival_time" 
+                       class="form-input" value="0" min="0" step="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="burstTime" class="form-label">Burst Time</label>
+                <input type="number" id="burstTime" name="burst_time" 
+                       class="form-input" value="1" min="1" step="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="priority" class="form-label">Priority (1-5)</label>
+                <select id="priority" name="priority" class="form-select">
+                    <option value="1">1 (Highest)</option>
+                    <option value="2">2 (High)</option>
+                    <option value="3" selected>3 (Normal)</option>
+                    <option value="4">4 (Low)</option>
+                    <option value="5">5 (Lowest)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="icon-plus"></i> Add Process
+                </button>
+            </div>
+        </div>
+    </form>
+    
+    <div class="form-actions mt-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <button id="clearAllProcesses" class="btn btn-secondary">
+                <i class="icon-trash"></i> Clear All
+            </button>
+            <button id="generateRandomProcesses" class="btn btn-warning">
+                <i class="icon-random"></i> Random
+            </button>
+            <button id="importProcesses" class="btn btn-info">
+                <i class="icon-upload"></i> Import
+            </button>
+            <button id="exportProcesses" class="btn btn-success">
+                <i class="icon-download"></i> Export
+            </button>
+        </div>
+    </div>
+</div>

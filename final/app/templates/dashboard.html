@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 gap-6">
+    <!-- System Monitor Section -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">📊 System Monitor</h2>
+        </div>
+        <div class="card-body">
+            <div class="monitor-stats" id="systemStats">
+                <div class="stat-card">
+                    <div class="stat-value" id="cpuUsage">--</div>
+                    <div class="stat-label">CPU Usage (%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="memoryUsage">--</div>
+                    <div class="stat-label">Memory Usage (%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="processCount">--</div>
+                    <div class="stat-label">Active Processes</div>
+                </div>
+            </div>
+            <div class="flex gap-2 mt-4">
+                <button id="startMonitoring" class="btn btn-success">▶️ Start Monitoring</button>
+                <button id="stopMonitoring" class="btn btn-danger">⏹️ Stop Monitoring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Management Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">➕ Add Process</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="form-label">Process Name</label>
+                    <input type="text" id="processName" class="form-input" placeholder="Enter process name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Arrival Time</label>
+                        <input type="number" id="arrivalTime" class="form-input" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Burst Time</label>
+                        <input type="number" id="burstTime" class="form-input" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select id="priority" class="form-select">
+                            <option value="1">1 (Highest)</option>
+                            <option value="2">2 (High)</option>
+                            <option value="3" selected>3 (Normal)</option>
+                            <option value="4">4 (Low)</option>
+                            <option value="5">5 (Lowest)</option>
+                        </select>
+                    </div>
+                    <button id="addProcess" class="btn btn-primary">Add</button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 mt-4">
+                    <button id="clearProcesses" class="btn btn-secondary">🗑️ Clear All</button>
+                    <button id="generateRandom" class="btn btn-warning">🎲 Generate Random</button>
+                </div>
+                
+                <div class="form-group mt-4">
+                    <label class="form-label">Random Process Count</label>
+                    <input type="number" id="randomCount" class="form-input" value="5" min="1" max="20">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">💻 System Processes</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="form-label">Process Limit</label>
+                    <input type="number" id="processLimit" class="form-input" value="10" min="1" max="50">
+                </div>
+                <button id="loadSystemProcesses" class="btn btn-primary w-full">Load System Processes</button>
+                
+                <div class="mt-4">
+                    <h3 class="font-semibold mb-2">💾 Saved Process Sets</h3>
+                    <div id="savedSets" class="grid gap-2"></div>
+                    <div class="flex gap-2 mt-2">
+                        <input type="text" id="setName" class="form-input" placeholder="Set name">
+                        <button id="saveProcessSet" class="btn btn-success">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Processes Table -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">📋 Current Processes (<span id="processCount">0</span>)</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="processTable" class="process-table">
+                    <thead>
+                        <tr>
+                            <th>Process Name</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Processes will be dynamically added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Algorithm Selection -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">🔧 Select Scheduling Algorithms</h2>
+        </div>
+        <div class="card-body">
+            <div class="algorithm-grid">
+                <div class="algorithm-card">
+                    <input type="checkbox" value="FCFS" checked>
+                    <label>First Come First Serve (FCFS)</label>
+                </div>
+                <div class="algorithm-card">
+                    <input type="checkbox" value="SJF" checked>
+                    <label>Shortest Job First (SJF)</label>
+                </div>
+                <div class="algorithm-card">
+                    <input type="checkbox" value="SRTF">
+                    <label>Shortest Remaining Time First (SRTF)</label>
+                </div>
+                <div class="algorithm-card">
+                    <input type="checkbox" value="Priority" checked>
+                    <label>Priority Scheduling</label>
+                </div>
+                <div class="algorithm-card">
+                    <input type="checkbox" value="Round Robin" checked>
+                    <label>Round Robin</label>
+                </div>
+                <div class="algorithm-card">
+                    <input type="checkbox" value="MLFQ">
+                    <label>Multilevel Feedback Queue</label>
+                </div>
+            </div>
+            
+            <div class="form-group mt-4">
+                <label class="form-label">Time Quantum (for Round Robin & MLFQ)</label>
+                <input type="number" id="quantum" class="form-input" value="2" min="1">
+            </div>
+            
+            <button id="analyzeBtn" class="btn btn-primary btn-lg w-full mt-4">
+                🔍 Analyze Scheduling Algorithms
+            </button>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="card hidden">
+        <div class="card-header">
+            <h2 class="card-title">📊 Analysis Results</h2>
+        </div>
+        <div class="card-body">
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Real-time Monitoring Chart -->
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Dashboard loading...');
+    
+    // Initialize SocketIO connection
+    const socket = io();
+    
+    socket.on('connect', function() {
+        console.log('✅ Connected to server via SocketIO');
+    });
+    
+    socket.on('monitoring_update', function(data) {
+        if (window.dashboard && window.dashboard.updateRealTimeStats) {
+            window.dashboard.updateRealTimeStats(data);
+        }
+    });
+    
+    socket.on('disconnect', function() {
+        console.log('❌ Disconnected from server');
+    });
+    
+    // Make socket available globally
+    window.socket = socket;
+});
+</script>
+{% endblock %}
